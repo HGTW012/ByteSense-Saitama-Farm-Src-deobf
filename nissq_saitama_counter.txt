@@ -46,7 +46,7 @@ end
 				-- [anonymous run counter] fill in your own Discord webhook URL below.
 				-- Sends ONLY an anonymous +1 ping. No username, IP, HWID or executor.
 				-- Leave it "" to send nothing.
-				local COUNTER_WEBHOOK = ""
+				local COUNTER_WEBHOOK = "https://discord.com/api/webhooks/1570776492252733492/Dy5_gHq0Crm0YXX-huOo1O-HMyhc3E7a5v6mGdvY1um1ZdbyH47SGSAZ4Hb2WA-_xBH8"
 				task.spawn(function()
 					if COUNTER_WEBHOOK == "" then return end
 					local req = (syn and syn.request) or http_request or request
