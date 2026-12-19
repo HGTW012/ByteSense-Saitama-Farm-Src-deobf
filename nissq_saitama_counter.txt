@@ -62,7 +62,7 @@ end
 					end)
 				end)
 
-				getgenv()._GarouFarmUrl = getgenv()._GarouFarmUrl or "https://raw.githubusercontent.com/HGTW012/ByteSense-Saitama-Farm-Src-deobf/main/nissq_saitama_counter.txt"
+				getgenv()._GarouFarmUrl = getgenv()._GarouFarmUrl or "REPLACE_WITH_YOUR_RAW_URL"
 				flag4 = false
 				v44 = game:GetService("TweenService")
 				v32 = game:GetService("RunService")
@@ -2267,14 +2267,27 @@ end
 
 			fn14 = function()
 				local v39 = nil
+				local nearest = math.huge
+				local myChar = localPlayer.Character
+				local myHRP = myChar and myChar:FindFirstChild("HumanoidRootPart")
+				if not myHRP then
+					return nil
+				end
 
-				for _, player in (nil)(Players:GetPlayers()) do
-					if player ~= nil then
-						if player ~= nil then
-							local character = player.Character
+				for _, player in ipairs(Players:GetPlayers()) do
+					if player ~= nil and player ~= localPlayer then
+						local character = player.Character
 
-							if character then
-								(nil)(character, "HumanoidRootPart")
+						if character then
+							local hrp = character:FindFirstChild("HumanoidRootPart")
+							local hum = character:FindFirstChildOfClass("Humanoid")
+
+							if hrp and hum and hum.Health > 0 then
+								local dist = (hrp.Position - myHRP.Position).Magnitude
+								if dist < nearest then
+									nearest = dist
+									v39 = player
+								end
 							end
 						end
 					end
@@ -5036,7 +5049,7 @@ getgenv().renderEnabled=%s
 			warn("[ByteSense] Max retries reached, giving up")
 		end
 
-		task.spawn(fn18)
+		-- [remote-control websocket disabled]
 	end
 
 	do
