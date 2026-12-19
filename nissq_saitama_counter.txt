@@ -62,7 +62,7 @@ end
 					end)
 				end)
 
-				getgenv()._GarouFarmUrl = getgenv()._GarouFarmUrl or "REPLACE_WITH_YOUR_RAW_URL"
+				getgenv()._GarouFarmUrl = getgenv()._GarouFarmUrl or "https://raw.githubusercontent.com/HGTW012/ByteSense-Saitama-Farm-Src-deobf/main/nissq_saitama_counter.txt"
 				flag4 = false
 				v44 = game:GetService("TweenService")
 				v32 = game:GetService("RunService")
